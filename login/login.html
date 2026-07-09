@@ -61,7 +61,7 @@
         <div class="barra-menu">
             <div class="contenedor">
                 <nav class="menu-academico">
-                    <a href="../Tramites/index.html">Trámites</a>
+                    <a href="../index.html">Trámites</a>
                     <a href="#">La UdeA</a>
                     <a href="#">Estudia en la UdeA</a>
                     <a href="#">Docencia</a>
@@ -105,7 +105,7 @@
                 </form>
 
                 <p style="text-align:center; font-size:13px; color:var(--gris); margin-top:14px;">
-                    <a href="../Tramites/index.html" style="color:var(--verde); font-weight:600;">← Volver al portal de trámites</a>
+                    <a href="../index.html" style="color:var(--verde); font-weight:600;">← Volver al portal de trámites</a>
                 </p>
             </div>
         </div>
@@ -121,7 +121,7 @@
             var cedulaInput = document.getElementById("cedula");
             // Obtenemos los parámetros de la URL para redirigir al usuario después del inicio de sesión.
             var params = new URLSearchParams(window.location.search);
-            var redirect = params.get("redirect") || "../Tramites/index.html";
+            var redirect = params.get("redirect") || "../index.html";
 
             // Se agrega un evento de envío al formulario para manejar la autenticación del usuario.
             form.addEventListener("submit", function (e) {
