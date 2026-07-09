@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<!-- 
+Aqui inicia el HTML de la página principal correspondiente a Tramites y Servicios por Público de la UdeA
+Voy a recorrer todo el código y posicionandome en las etiquetas principales para explicar su funcionamiento y estructura.
+-->
+<html lang="es">
+    <!-- Dentro de la etiqueta head, se definieron los metadatos necesarios, el titulo de la página y se importo
+     a través de la etiqueta link el archivo de estilos con CSS para que estos se vieran aplicados en cada uno 
+     de los elementos -->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tramites y Servicios</title>
+        <link rel="stylesheet" href="../styles.css">
+    </head>
+
+    <!--Dentro de la etiqueta body vamos a encontrar toda la estructura de la página. Aquí encontraremos desde el navbar
+    caracteristico de nuestro portal universitario hasta el footer correspondiente y alineado a nuestra universidad  -->
+    <body>
+    <!-- Este div con la etiqueta overlay nos ayuda a crear un efecto de superposición cuando desplegamos el menu
+     lateral en vista móvil -->
+    <div class="overlay" id="overlay"></div>
+    <!-- Este div representa la barra superior del portal-->
+    <div class="barra-gov">
+        <!-- Este div contenedor lo que nos permite es organizar de forma consistente los elementos dentro de la barra -->
+       <div class="contenedor">
+            <!-- En este div se encuentran los elementos de la parte izquierda de la barra, podemos encontrar el logo de la gobernación
+             y algunos enlaces de navegación que no se encuentran funcionales aún -->
+            <div class="gov-izquierda">
+                <div class="gov-logo">
+                    <img src="../imagenes/white-gov-co.png" alt="Logo Gov.co">
+                </div>
+                
+                <nav class="gov-nav">
+                    <a href="#">Participa</a>
+                    <a href="#">Transparencia</a>
+                    <a href="#">Atención al ciudadano</a>
+                </nav>
+            </div>
+
+            <!-- En este div se encuentran los elementos de la parte derecha de la barra, podemos encontrar un boton de busqueda
+             y enlaces para cambiar el idioma de la página. Estos botones y enlaces se encuentran aún sin funcionar-->
+            <div class="gov-derecha">
+                <button aria-label="Buscar">🔍</button>
+                <a href="#">EN</a>
+                <a href="#">ES</a>
+                <span class="icono-accesibilidad">♿</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- En este div nos encontramos con la barra principal del portal universitario -->
+    <div class="barra-principal">
+        <!-- En cada una de las barras aparecera este contenedor ya que nos permitira organizar de forma mas consistente 
+         los elementos -->
+        <div class="contenedor">
+            <!-- En este div encontramos un encabezado para vista móvil, cuando se muestra en dispositivos móviles
+             aparece el botón de menú y se desplega una barra horizontal con diversos enlaces, actualmente solo funciona el botón
+             de redirección hacia el login -->
+            <div class="encabezado-movil">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                    ☰
+                </button>
+                
+                <div class = "principal-izquierda">
+                    <div class="logo-udea">
+                        <img src="../imagenes/logosimbolo-horizontal.png" alt="Logo UdeA">
+                    </div>
+                
+                    <nav class="nav-perfiles" id="menuMovil">
+                        <a href="#">Estudiante</a>
+                        <a href="#">Profesor</a>
+                        <a href="#">Empleado</a>
+                        <a href="#">Egresado</a>
+                        <a href="#">Jubilado</a>
+                        <a href="../login/login.html">Ingresar</a>
+                    </nav>
+                </div>
+            </div>
+            <!-- Este es el botón de login que se encuentra en la parte derecha de la barra principal -->
+            <div class="login">
+            <a href="../login/login.html" class="btn-ingresar" id="btnLogin">
+                INGRESAR
+            </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Aca nos encontramos con la barra de menú académico, contiene los mismos enlaces que la del portal universitario real
+     pero actualmente no se encuentran funcionales. -->
+    <div class="barra-menu">
+        <div class="contenedor">
+            <nav class="menu-academico">
+            <a href="#">La UdeA</a>
+            <a href="#">Estudia en la UdeA</a>
+            <a href="#">Docencia</a>
+            <a href="#">Investigación</a>
+            <a href="#">Extensión</a>
+            <a href="#">Internacional</a>
+            <a href="#">Cultura</a>
+            <a href="#">Bienestar</a>
+            <a href="#">Unidades académicas</a>
+            </nav>
+        </div>
+    </div>
+    <!-- En este momento iniciamos con el contenido más importante, puesto que a partir de aquí se muestra la información 
+     principal sobre los trámites y servicios y se hace la propuesta de mejora visual y de UX con respecto a la página real-->
+    <div class="titulo-tramites">
+        <h1>Trámites y Servicios por públicos</h1>
+        <p class="subtitulo-tramites">
+            En esta sede electrónica encuentras toda la información sobre trámites y servicios clasificados según tu perfil. 
+            Selecciona el público al que perteneces para acceder a los contenidos y herramientas disponibles.
+        </p>
+    </div>
+    <!-- En este div se muestra un mensaje informativo sobre el uso de la sede electrónica, donde aprovechamos para resaltarlo
+     y se deja predispuesto el código para el enlace de política de datos -->
+    <div class="info-banner">
+        <p>
+            Para navegar en la sede electrónica debes tener en cuenta algunos criterios de uso y conocer la
+            <a href="#">política de tratamiento y uso de datos personales</a> de la Universidad de Antioquia.
+        </p>
+    </div>
+    <!-- En este div se muestran las cuadrícula de los públicos, donde se presentan las tarjetas correspondientes a cada uno -->
+    <div class="publicos-grid">
+        <!-- Esta sería la tarjeta para el público interno -->
+        <div class="publico-card">
+            <div class="card-header">
+                <!-- En este fragmento de código se muestra el icono con forma de edificio, fue sacado de una biblioteca de 
+                 iconos disponible en la web-->
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 21h18"></path>
+                    <path d="M5 21V7l8-4v18"></path>
+                    <path d="M19 21V11l-6-4"></path>
+                </svg>
+                <h2>Público interno</h2>
+            </div>
+            <p class="card-description">
+                Personas y organizaciones con vínculo vigente y relación orgánica en el gobierno universitario.
+            </p>
+            <ul class="card-list">
+                <li>Profesores</li>
+                <li>Empleados</li>
+                <li>Egresados</li>
+                <li>Estudiantes</li>
+                <li>Jubilados</li>
+            </ul>
+            <a href="#" class="normativa-link">
+                Ver Estatuto General, títulos quinto y sexto
+            </a>
+        </div>
+        <!-- Esta sería la tarjeta para el público externo -->
+        <div class="publico-card">
+            <div class="card-header">
+                <!-- En este fragmento de código se muestra el icono con forma de globo terráqueo, fue sacado de una biblioteca de 
+                 iconos disponible en la web-->
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                <h2>Público externo</h2>
+            </div>
+            <p class="card-description">
+                Personas y organizaciones sin relación vinculante que participan en el desarrollo de la misión institucional.
+            </p>
+            <ul class="card-list">
+                <li>Entidades públicas y privadas</li>
+                <li>Fundaciones y corporaciones</li>
+                <li>ONG's</li>
+                <li>Proveedores y contratistas</li>
+                <li>Visitantes y vecinos</li>
+                <li>Padres de familia</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- En este pequeño div, es donde entra el video embebido, se hizo uso de la etiqueta iframe que proporciona directamente
+     Youtube para el video elegido. -->
+    <div class="video-banner">
+        <div class="video-contenedor">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/nsBAQmVM4G8?si=0GVczgrzcybEoUpL" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- Aquí entramos a una de las partes mas densas del código, corresponde a la sección de trámites disponibles.
+     En este caso explicare a detalle las etiquetas de la primera tarjeta de trámite, puesto que el resto es prácticamente lo mismo 
+     únicamente varía la información que se muestra -->
+    <div class="tramites-detalle">
+        <h2 class="tramites-detalle-titulo">Trámites disponibles</h2>
+
+        <!-- Esta sección muestra los trámites disponibles para cada público -->
+        <div class="seccion-publico">
+            <!-- Este div contiene el encabezado de la sección para cada público -->
+            <div class="seccion-header">
+                <!-- Aquí mostramos la imagen correspondiente a estudiantes -->
+                <div class="seccion-header-img">
+                    <img src="../imagenes/estudiantes.png" alt="Icono Estudiante">
+                </div>
+                <div class="seccion-header-texto">
+                    <h2>Estudiantes</h2>
+                    <p>En este espacio podrás encontrar los trámites y servicios para los estudiantes de la Universidad de Antioquia.</p>
+                </div>
+                <span class="contador-tramites">4 trámites</span>
+            </div>
+            <!-- En este div empezamos a mostrar los trámites disponibles, en este caso para estudiantes. Cada tramite 
+             actua como un botón/enlace gracias a la etiqueta "<a>" -->
+            <div class="lista-tramites">
+                <!-- Este es el primer tramite, se hace uso de la etiqueta "<a>" para que actue como un enlace y redireccione
+                 a la página correspondiente. Dentro de este enlace encontramos un div que contiene toda la información 
+                 del tramite Consulta e inscripción de educación continua -->
+                <a href="../Estudiante/estudiante.html" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Consulta e inscripción de educación continua</p>
+                            <p class="tramite-item-desc">La oferta de educación continua facilita el proceso permanente de formación integral de la comunidad universitaria y la sociedad en general.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <!-- Este svg también es sacadode una biblioteca web, en este caso representa un reloj -->
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <!-- Este svg también es sacadode una biblioteca web, en este caso representa un simbolo de dinero-->
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Según oferta
+                                </span>
+                            </div>
+                        </div>
+                        <!-- Este svg representa una flecha que indica que el elemento es un enlace -->
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- Este sería el tramite Bloquear TIP -->
+                <a href="../Estudiante/estudiante.html" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Bloquear TIP</p>
+                            <p class="tramite-item-desc">La Tarjeta Integrada Personal, TIP, es el medio de identificación de los miembros de la comunidad universitaria.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- Este seria el tramite Expedición y renovación de la TIP -->
+                <a href="../Estudiante/estudiante.html" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Expedición y renovación de la TIP</p>
+                            <p class="tramite-item-desc">La Tarjeta Integrada Personal, TIP, es el medio de identificación de los miembros de la comunidad universitaria.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Desde $21.500
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+                <!-- Este sería el tramite Certificado de las pasantías -->
+                <a href="../Estudiante/estudiante.html" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Certificado de las pasantías</p>
+                            <p class="tramite-item-desc">Aquí podrás solicitar y descargar en línea tu certificado de las pasantías realizadas en la Universidad de Antioquia.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Ya en este preciso instante se empieza a repetir el mismo patrón que ya explique atrás para cada uno de los
+         diferentes roles y tramites -->
+        <div class="seccion-publico">
+            <div class="seccion-header">
+                <img class="seccion-header-img" src="../imagenes/profesores.png" alt="Ilustración de profesor">
+                <div class="seccion-header-texto">
+                    <h2>Profesores</h2>
+                    <p>En este espacio podrás encontrar los trámites y servicios para los profesores de la Universidad de Antioquia.</p>
+                </div>
+                <span class="contador-tramites">6 trámites</span>
+            </div>
+
+            <div class="lista-tramites">
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Consulta e inscripción de educación continua</p>
+                            <p class="tramite-item-desc">La oferta de educación continua facilita el proceso permanente de formación integral de la comunidad universitaria y la sociedad en general.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Según oferta
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Bloquear TIP</p>
+                            <p class="tramite-item-desc">La Tarjeta Integrada Personal es el medio de identificación de los miembros de la comunidad universitaria.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Certificado laboral</p>
+                            <p class="tramite-item-desc">Documento que detalla los vínculos y la experiencia laboral del servidor.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Certificados de historia de cátedra</p>
+                            <p class="tramite-item-desc">Contratación por horas para labores de docencia en pregrado, posgrado, investigación o extensión.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Solicitud de cesantías</p>
+                            <p class="tramite-item-desc">Prestación social para trabajadores vinculados por contrato fijo o término indefinido.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    3 días hábiles
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Licencia Ordinaria</p>
+                            <p class="tramite-item-desc">Licencia sin salario hasta por sesenta días al año, continuos o discontinuos.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    5 días hábiles
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="seccion-publico">
+            <div class="seccion-header">
+                <img class="seccion-header-img" src="../imagenes/empleados.png" alt="Ilustración de empleado">
+                <div class="seccion-header-texto">
+                    <h2>Empleados</h2>
+                    <p>En este espacio podrás encontrar los trámites y servicios para los empleados de la Universidad de Antioquia.</p>
+                </div>
+                <span class="contador-tramites">5 trámites</span>
+            </div>
+
+            <div class="lista-tramites">
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Certificado inscripción de educación continua</p>
+                            <p class="tramite-item-desc">La oferta de educación continua facilita el proceso permanente de formación integral de la comunidad universitaria y la sociedad en general.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Según oferta
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Bloquear TIP</p>
+                            <p class="tramite-item-desc">La Tarjeta Integrada Personal es el medio de identificación de los miembros de la comunidad universitaria.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Certificado Laboral</p>
+                            <p class="tramite-item-desc">Documento que detalla los vínculos y la experiencia laboral del servidor.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Certificado de servicios personales</p>
+                            <p class="tramite-item-desc">Solicita y descarga en línea tu certificado de la historia laboral en modalidad de prestación de servicios personales.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Certificado de ingresos y retenciones</p>
+                            <p class="tramite-item-desc">Documento que detalla los pagos y descuentos en la nómina durante un año.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+        <div class="seccion-publico">
+            <div class="seccion-header">
+                <img class="seccion-header-img" src="../imagenes/egresado.png" alt="Ilustración de egresado">
+                <div class="seccion-header-texto">
+                    <h2>Egresados</h2>
+                    <p>En este espacio podrás encontrar los trámites y servicios para los egresados de la Universidad de Antioquia.</p>
+                </div>
+                <span class="contador-tramites">3 trámites</span>
+            </div>
+
+            <div class="lista-tramites">
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Consulta e inscripción de educación continua</p>
+                            <p class="tramite-item-desc">La oferta de educación continua facilita el proceso permanente de formación integral de la comunidad universitaria y la sociedad en general.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Según oferta
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Bloquear TIP</p>
+                            <p class="tramite-item-desc">La Tarjeta Integrada Personal es el medio de identificación de los miembros de la comunidad universitaria.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Verificar título académico</p>
+                            <p class="tramite-item-desc">Consulta y verifica el título académico de los egresados de pregrado y posgrado.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+        <div class="seccion-publico">
+            <div class="seccion-header">
+                <img class="seccion-header-img" src="../imagenes/jubilados.png" alt="Ilustración de jubilado">
+                <div class="seccion-header-texto">
+                    <h2>Jubilados</h2>
+                    <p>En este espacio podrás encontrar los trámites y servicios para los jubilados de la Universidad de Antioquia.</p>
+                </div>
+                <span class="contador-tramites">3 trámites</span>
+            </div>
+
+            <div class="lista-tramites">
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Certificado de Ingresos y Retenciones</p>
+                            <p class="tramite-item-desc">Documento que detalla los pagos y descuentos en la nómina durante un año.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Certificado Laboral</p>
+                            <p class="tramite-item-desc">Documento que detalla los vínculos y la experiencia laboral del servidor.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Colilla de pago</p>
+                            <p class="tramite-item-desc">Consulta y descarga en línea tus colillas de pago del periodo actual y de periodos anteriores.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Sin costo
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+        <div class="seccion-publico">
+            <div class="seccion-header">
+                <img class="seccion-header-img" src="../imagenes/publico.png" alt="Ilustración de público externo">
+                <div class="seccion-header-texto">
+                    <h2>Público externo</h2>
+                    <p>En este espacio podrás encontrar los trámites y servicios para el público externo de la Universidad de Antioquia.</p>
+                </div>
+                <span class="contador-tramites">1 trámite</span>
+            </div>
+
+            <div class="lista-tramites">
+
+                <a href="#" class="tramite-item">
+                    <div class="tramite-item-top">
+                        <div class="tramite-item-info">
+                            <p class="tramite-item-titulo">Consulta e inscripción de educación continua</p>
+                            <p class="tramite-item-desc">La oferta de educación continua facilita el proceso permanente de formación integral de la comunidad universitaria y la sociedad en general.</p>
+                            <div class="tramite-item-badges">
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                    Inmediato
+                                </span>
+                                <span class="badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    Según oferta
+                                </span>
+                            </div>
+                        </div>
+                        <svg class="tramite-item-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+    <!-- Este div contiene el overlay de autenticación, funciona cuando el usuario intenta acceder a un trámite que requiere 
+     autenticación. Actualmente en el proyecto esta implementado únicamente para los tramites de estudiantes. Si se intenta acceder
+     a uno de los tramites sin haber iniciado sesión, aparecerá este overlay y una ventana emergente indicando la necesidad de autenticarse 
+     y redirigiendo a la página correspondiente. -->
+    <div id="authOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100vh; background:rgba(0,0,0,.45); z-index:1000; justify-content:center; align-items:center;">
+        <div class="publico-card" style="max-width:420px; width:90%; text-align:center;">
+            <div class="card-header" style="justify-content:center;">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <h2>Autenticación requerida</h2>
+            </div>
+            <p style="font-size:15px; color:var(--gris-texto); line-height:1.6; margin:0 0 20px;">
+                Debes iniciar sesión como estudiante para acceder a los trámites de estudiantes.
+            </p>
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                <a href="../login/login.html?redirect=../Estudiante/estudiante.html" class="btn-verde" style="justify-content:center;">
+                    INICIAR SESIÓN
+                </a>
+                <button id="btnAuthCancel" style="background:none; border:1px solid var(--borde); padding:12px 24px; border-radius:var(--radio); font-size:15px; font-weight:700; color:var(--gris); cursor:pointer; font-family:inherit;">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aquí incluimos un pequeño script de JavaScript para manejar la funcionalidad del overlay previamente explicado y la
+     lógica de autenticación sencilla que se implemento en los dos archivos que se importan. Cabe aclarar que el overlay también
+     se activa cuando el usuario esta en vista movil y despliega el menú lateral -->
+    <script src="../login/auth.js"></script>
+    <script src="../js/menu.js"></script>
+    <script>
+        // Primero obtenemos los elementos del DOM que necesitamos para manejar el overlay de autenticación y 
+        // el botón de cancelar y los guardamos en variables para poder manipularlos más adelante.
+        var authOverlay = document.getElementById("authOverlay");
+        var btnAuthCancel = document.getElementById("btnAuthCancel");
+
+        // Luego agregamos un evento de clic al overlay de autenticación para que cuando el usuario haga clic fuera del 
+        // cuadro de diálogo, el overlay se cierre. Esto se logra verificando si el objetivo del clic 
+        // es el mismo overlay y no algún elemento dentro de él.
+        authOverlay.addEventListener("click",function(e){
+            if (e.target === authOverlay) {
+                authOverlay.style.display = "none";
+            }
+        });
+
+        // Agregamos también un evento de clic al botón de cancelar para que cuando el usuario haga clic en él, el overlay se cierre.
+        btnAuthCancel.addEventListener("click",function(){
+            authOverlay.style.display = "none";
+        });
+
+        // Finalmente, seleccionamos todos los enlaces de trámites que contienen la palabra "Estudiante" en su href 
+        // y les agregamos un evento de clic.
+        var estudianteLinks = document.querySelectorAll('.seccion-publico .tramite-item[href*="Estudiante"]');
+
+        // Cuando el usuario haga clic en uno de estos enlaces, verificamos si está autenticado como estudiante.
+        // Si no lo está, prevenimos la acción predeterminada del enlace y mostramos el overlay de autenticación.
+        estudianteLinks.forEach(function(link){
+            link.addEventListener("click",function(e){
+                if (!isAuthenticated()) {
+                    e.preventDefault();
+                    authOverlay.style.display = "flex";
+                }
+            });
+        });
+
+    </script>
+
+    <!-- En esta sección se implemento un footer demasiado sencillo -->
+    <footer class="footer">
+        <!-- Siguiendo buenas practicas, también creamos un div contenedor para el footer con el fin de mantener una 
+         estructura limpia y organizada -->
+        <div class="footer-contenedor">
+            <div class="footer-principal">
+                <!-- Aqui va el logo de la universidad pero esta vez en blanco -->
+                <div class="footer-logo">
+                    <img src="../imagenes/logo_udea_white.png" alt="Logo UdeA">
+                </div>
+                <!-- Aqui van los enlaces a las redes sociales que salieron también de una biblioteca web, sin embargo
+                 no redirigen aún a ninguna página -->
+                <div class="footer-redes">
+                    <a aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                    <a aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l7.5 10.5L4 20h2l6.5-7.5L18 20h4l-8-11L19.5 4h-2l-6 7L7 4z"></path></svg>
+                    </a>
+                    <a aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon><path d="M21.8 7.2s-.2-1.4-.8-2c-.8-.8-1.7-.8-2.1-.9-2.9-.2-7.3-.2-7.3-.2s-4.4 0-7.3.2c-.4.1-1.3.1-2.1.9-.6.6-.8 2-.8 2S1 8.8 1 10.4v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.9 1.6.2 6.8.2 6.8.2s4.4 0 7.3-.2c.4-.1 1.3-.1 2.1-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5c0-1.6-.2-3.2-.2-3.2z"></path></svg>
+                    </a>
+                    <a aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="5"></circle><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Se escribe información de contacto y de políticas legales de la universidad para dar un toque profesional al
+             footer. -->
+            <div class="footer-info">
+                <p>NIT 890980040-8 | Recepción correspondencia: Cll. 70 # 52 - 21 | Apartado aéreo 1226</p>
+                <p>Dirección: Cll. 67 # 53 - 108 | Medellín - Colombia</p>
+                <p>Notificaciones judiciales: notifica.judiciales@udea.edu.co | Radicación PQRS: atencionciudadano@udea.edu.co</p>
+                <p>Línea gratuita 01 8000 416384 | Línea anticorrupción (+57-604) 219 5028</p>
+            </div>
+            <div class="footer-legal">
+                <p>Vigilada Mineducación. Acreditación institucional hasta el 2033 | © Copyright 2020 Todos los Derechos Reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    </body>       
+</html>

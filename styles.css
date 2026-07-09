@@ -1,0 +1,1143 @@
+/*
+ Aquí definimos una paleta de colores y valores reutilizables. 
+ Centralizarlos aquí facilita cambios globales ya que con modificar una variable actualizamos todo el sitio.
+ */
+
+:root{
+    /* Colores institucionales */
+    --verde:#2f6f1f;
+    --verde-hover:#255a18;
+    --amarillo:#f3be1a;
+    --amarillo-hover:#dfa900;
+
+    --blanco:#ffffff;
+    --negro:#222222;
+    --gris:#666666;
+    --verde-claro:#eaf4ec;
+    --gris-texto:#5a5a5a;
+    --borde:#e0e0e0;
+
+    /* Radio base para bordes redondeados */
+    --radio:8px;
+}
+
+/*
+ Este es un reset básico que muchos patrones de diseño CSS siguen, su proposit es eliminar márgenes y padding por 
+ defecto de todos los elementos y forzamr el modelo de caja border-box para que padding y borde no aumenten el ancho.
+ */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/*
+ Aqui configuramos el body. Usamos flex en columna y min-height: 100vh para que el footer 
+ se mantenga abajo aunque el contenido sea corto.
+ */
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    color:var(--negro);
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+
+/*
+Aquí le quitamos a los enlaces ek subrayado y que hereden el color de su contenedor.
+Esto evita tener que repetir text-decoration en cada componente.
+ */
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/*
+ Imágenes responsivas por defecto ya que display:block quita el espacio inferior que generan las imágenes
+  y max-width:100% evita que desborden su contenedor en los laterales.
+ */
+
+img{
+    display:block;
+    max-width:100%;
+}
+
+/*
+ Estados focus de los campos de texto y contraseña, se resalta el borde con verde institucional.
+ */
+
+input[type="text"]:focus,
+input[type="password"]:focus{
+    border-color:var(--verde) !important;
+}
+
+/*
+ Este Contenedor central es otro de los patrones de diseño de CSS, que limita el ancho máximo del sitio. Lo usamos dentro 
+ de las barras superiores, el footer y otras secciones para mantener el contenido alineado y centrado en pantallas grandes.
+ */
+
+.contenedor{
+    width:100%;
+    max-width:1700px;
+    height:100%;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/*
+ Esta es la Barra superior gov.co. Contiene un fondo verde institucional, altura fija y padding lateral. 
+ Es la primera capa visual de la web.
+ */
+
+.barra-gov{
+    height:78px;
+    background:var(--verde);
+    padding:0 60px;
+}
+
+/*
+ Estos serían los estilos del grupo izquierdo de la barra gov.co. Simplemente alinea 
+ verticalmente el logo y los enlaces de navegación.
+ */
+
+.gov-izquierda{
+    display:flex;
+    align-items:center;
+    gap:50px;
+}
+
+/*
+  El Logo gov.co se controla por altura para que mantenga proporción.
+ */
+
+.gov-logo img{
+    height:34px;
+}
+
+/*
+ Aquí le damos unos breves estilos a la navegación de la barra gov.co. Se dejan los
+ enlaces horizontales con separación entre ellos y un breve hover.
+ */
+
+.gov-nav{
+    display:flex;
+    gap:35px;
+}
+
+.gov-nav a{
+    color:var(--blanco);
+    font-size:17px;
+    font-weight:600;
+    transition:.25s;
+}
+
+.gov-nav a:hover{
+    opacity:.8;
+}
+
+/*
+ En esta sección encontramos al grupo derecho de la barra gov.co. 
+ Contiene el botón de búsqueda, los idiomas y el icono de accesibilidad. Aquí se determina la alineación,
+ separación y tamaño de dichos elementos. Se usa flex para alinear verticalmente y gap para separar.
+ */
+
+.gov-derecha{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+/* Botón de búsqueda */
+
+.gov-derecha button{
+    background:none;
+    border:none;
+    color:var(--blanco);
+    font-size:20px;
+    cursor:pointer;
+}
+
+/* Enlaces de idioma */
+
+.gov-derecha a{
+    color:var(--blanco);
+    font-weight:bold;
+    font-size:18px;
+}
+
+/* Icono de accesibilidad */
+
+.icono-accesibilidad{
+    color:var(--blanco);
+    font-size:22px;
+}
+
+/*
+ Ya aquí llegamos a la barra principal. Para mantener similitud con el portal original, mantenemos un fondo blanco 
+ con altura fija y padding lateral. Aquí es donde se encuentra el logo, el menú de perfiles y el botón de ingresar.
+ */
+
+.barra-principal{
+    height:170px;
+    background:var(--blanco);
+    padding:0 70px;
+}
+
+/*
+ Aqui simplemente se determina el envoltorio del logo y menú de perfiles en vista móvil.
+ En escritorio simplemente alinea elementos horizontalmente.
+ */
+
+.encabezado-movil{
+    display:flex;
+    align-items:center;
+}
+
+/*
+ Esta sección corresponderia al grupo izquierdo de la barra principal. Aquí se encuentra el logo con la navegación de perfiles.
+ */
+
+.principal-izquierda{
+    display:flex;
+    align-items:center;
+    gap:60px;
+}
+
+/*
+ Logo de la Universidad de Antioquia.
+ Se ajusta por altura para mantener la identidad visual.
+ */
+
+.logo-udea img{
+    height:82px;
+}
+
+/*
+ Menú de perfiles (Estudiante, Profesor, Empleado).En escritorio se muestra como lista horizontal y 
+ en móvil se convierte en menú lateral deslizable.
+ */
+
+.nav-perfiles{
+    display:flex;
+    gap:42px;
+}
+
+.nav-perfiles a{
+    font-size:18px;
+    font-weight:500;
+    transition:.2s;
+}
+
+.nav-perfiles a:hover{
+    color:var(--verde);
+}
+
+/*
+ En esta sección se dan los estilos para el Botón que despliega el menú en móvil.
+ Por defecto está oculto; solo aparece en pantallas pequeñas.
+ */
+
+.menu-toggle{
+    display:none;
+    background:none;
+    border:none;
+    font-size:32px;
+    color:var(--verde);
+    cursor:pointer;
+}
+
+/*
+ Este sería el contenedor del botón "Ingresar" en la barra principal. Cabe aclarar que solo aparece en la página de trámites, 
+ en las demás páginas no existe, por lo que el selector no aplica.
+ */
+
+.login{
+    display:flex;
+    align-items:center;
+}
+
+/*
+ Este sería el Botón amarillo "Ingresar" que redirige al login. Por el momento se usa flex para alinear texto e icono, 
+ aunque actualmente solo lleva texto.
+ */
+
+.btn-ingresar{
+    background:var(--amarillo);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:18px 36px;
+    color:var(--negro);
+    font-weight:700;
+    letter-spacing:1px;
+    transition:.25s;
+}
+
+.btn-ingresar:hover{
+    background:var(--amarillo-hover);
+}
+
+/*
+ Esta sería la barra del menú académico. Cuenta con un
+ fondo verde con enlaces blancos que representan las áreas principales.
+ */
+
+.barra-menu{
+    height:82px;
+    background:var(--verde);
+    padding:0 70px;
+}
+
+/*
+ Aquí vemos la navegación académica. Se distribuye horizontalmente con espacio entre enlaces.
+ */
+
+.menu-academico{
+    display:flex;
+    align-items:center;
+    gap:55px;
+}
+
+.menu-academico a{
+    color:var(--blanco);
+    font-size:18px;
+    font-weight:500;
+    transition:.25s;
+}
+
+.menu-academico a:hover{
+    color:#dce9d7;
+}
+
+/*
+ Este sería el overlay que se carga detras del menú móvil cuando está abierto y cuando sale la ventana emergente
+ requiriendo autenticación. Por defecto es invisible, la clase .activo la muestra.
+ */
+
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background:rgba(0,0,0,.45);
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+    z-index:900;
+}
+
+.overlay.activo{
+    opacity:1;
+    visibility:visible;
+}
+
+/*
+ Este es el Botón verde de acción principal.
+ Se usa en formularios, tarjetas y llamados a la acción.
+ */
+
+.btn-verde{
+    background:var(--verde);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 28px;
+    color:var(--blanco);
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:1px;
+    border:none;
+    cursor:pointer;
+    transition:.25s;
+    font-family:inherit;
+}
+
+.btn-verde:hover{
+    background:var(--verde-hover);
+}
+
+/*
+ Breadcrumb es un estilo de navegación que muestra la ruta de navegación actual, por ejemplo:
+ Trámites y servicios > Estudiantes. Es muy usado en el portal universitario.
+ */
+
+.breadcrumb{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:13px;
+    color:var(--gris);
+    margin-bottom:24px;
+}
+
+.breadcrumb a{
+    color:var(--gris);
+}
+
+.breadcrumb a:hover{
+    color:var(--verde);
+    text-decoration:underline;
+}
+
+/* Icono separador entre niveles del breadcrumb */
+
+.breadcrumb svg{
+    width:12px;
+    height:12px;
+    flex-shrink:0;
+}
+
+/* Página actual, sin enlace */
+
+.breadcrumb .actual{
+    color:var(--negro);
+    font-weight:500;
+}
+
+/*
+ Esta es la sección del video embebido de YouTube.
+ Se centra y limita su ancho para no desbordar el contenido.
+ */
+
+.video-banner{
+    width:100%;
+    max-width:1100px;
+    margin:0 auto;
+    padding:30px 70px;
+}
+
+/*
+  Este es el contenedor del iframe con relación de aspecto. Youtube recomienda un padding bottom
+  de 56.25% para no perder proporcionalidad.
+ */
+
+.video-contenedor{
+    position:relative;
+    width:100%;
+    padding-bottom:56.25%;
+}
+
+.video-contenedor iframe{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    border:none;
+}
+
+/*
+ Es el encabezado de la página de trámites. Contiene el título principal y el párrafo introductorio.
+ */
+
+.titulo-tramites{
+    width:100%;
+    max-width:1100px;
+    margin:0 auto;
+    padding:40px 70px 0;
+}
+
+.titulo-tramites h1{
+    color:var(--verde);
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+/* Texto descriptivo bajo el título */
+
+.subtitulo-tramites{
+    font-size:16px;
+    color:var(--gris);
+    line-height:1.7;
+}
+
+/*
+ Este es el banner informativo de color verde claro. Es el que destaca información importante sobre políticas de datos.
+ */
+
+.info-banner{
+    width:100%;
+    max-width:1100px;
+    margin:24px auto 0;
+    padding:18px 70px;
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    background:var(--verde-claro);
+}
+
+.info-banner p{
+    margin:0;
+    font-size:15px;
+    line-height:1.7;
+    color:var(--negro);
+}
+
+.info-banner a{
+    color:var(--verde);
+    font-weight:700;
+    text-decoration:underline;
+}
+
+/*
+ Este es el Grid de tarjetas de públicos (interno y externo). Usa auto-fit para que las tarjetas se acomoden solas
+  según el ancho disponible.
+ */
+
+.publicos-grid{
+    width:100%;
+    max-width:1100px;
+    margin:24px auto 0;
+    padding:0 70px 40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+    gap:24px;
+}
+
+/*
+ Esta es una tarjeta blanca con borde muy delgado, también se reutiliza como contenedor de formularios y detalles.
+ */
+
+.publico-card{
+    background:var(--blanco);
+    border:1px solid var(--borde);
+    border-radius:var(--radio);
+    padding:28px;
+    transition:box-shadow .2s;
+}
+
+.publico-card:hover{
+    box-shadow:0 4px 16px rgba(0,0,0,.08);
+}
+
+/*
+ Aqui vemos la Cabecera de cada tarjeta donde principalmente alineamos el icono SVG con el título.
+ */
+
+.card-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:14px;
+}
+
+.card-header .icon{
+    width:24px;
+    height:24px;
+    color:var(--verde);
+    flex-shrink:0;
+}
+
+.card-header h2{
+    color:var(--verde);
+    font-size:20px;
+    font-weight:700;
+    margin:0;
+}
+
+/* Descripción dentro de la tarjeta */
+
+.card-description{
+    font-size:15px;
+    color:var(--gris-texto);
+    line-height:1.6;
+    margin:0 0 14px;
+}
+
+/*
+ Esta es la lista personalizada con viñetas verdes, se quita el estilo por defecto y 
+ se genera un punto de color verde antes de cada ítem.
+ */
+
+.card-list{
+    margin:0 0 14px;
+    padding-left:20px;
+    font-size:15px;
+    color:var(--negro);
+    line-height:2;
+    list-style:none;
+}
+
+.card-list li::before{
+    content:"•";
+    color:var(--verde);
+    font-weight:bold;
+    display:inline-block;
+    width:1em;
+    margin-left:-1em;
+}
+
+/*
+ Este es el enlace a la normativa al final de una tarjeta. Tiene una línea divisoria superior y ocupa todo el ancho.
+ */
+
+.normativa-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:13px;
+    color:var(--gris-texto);
+    border-top:1px solid var(--borde);
+    padding-top:14px;
+    width:100%;
+    transition:color .2s;
+}
+
+.normativa-link:hover{
+    color:var(--verde);
+}
+
+/*
+ Este es el contenedor general de la sección de trámites por público. Agrupa todas las secciones desplegables debajo del grid inicial.
+ */
+
+.tramites-detalle{
+    width:100%;
+    max-width:1100px;
+    margin:40px auto 0;
+    padding:0 0px;
+}
+
+/* Título de cada bloque de trámites */
+
+.tramites-detalle-titulo{
+    color:var(--verde);
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:24px;
+}
+
+/*
+  Cada card colapsable de un rol y tramite tiene borde, fondo blanco y esquinas redondeadas.
+ */
+
+.seccion-publico{
+    background:var(--blanco);
+    border:1px solid var(--borde);
+    border-radius:var(--radio);
+    overflow:hidden;
+}
+
+/*
+ Esta es la cabecera del bloque de tramites de público, muestra la imagen, el nombre y el contador de trámites.
+ */
+
+.seccion-header{
+    display:flex;
+    gap:20px;
+    align-items:center;
+    padding:24px 28px;
+    flex-wrap:wrap;
+}
+
+/*
+  Esta es la encargada de mostrar la imagen o contenedor de imagen del público. Puede ser un div con una img dentro 
+  o una img directa, object-fit:contain asegura que la imagen no se deforme.
+ */
+
+.seccion-header-img{
+    width:90px;
+    height:90px;
+    flex-shrink:0;
+    border-radius:8px;
+    background:var(--verde-claro);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    object-fit:contain;
+}
+
+/* Este es el bloque de texto junto a la imagen en la sección de tramites disponibles para cada una de las cards */
+
+.seccion-header-texto{
+    flex:1;
+    min-width:200px;
+}
+
+.seccion-header-texto h2{
+    margin:0 0 6px;
+    color:var(--verde);
+    font-size:20px;
+    font-weight:700;
+}
+
+.seccion-header-texto p{
+    margin:0;
+    font-size:14px;
+    color:var(--gris-texto);
+    line-height:1.5;
+}
+
+
+.contador-tramites{
+    font-size:13px;
+    color:var(--gris);
+    white-space:nowrap;
+    background:var(--verde-claro);
+    padding:6px 14px;
+    border-radius:20px;
+}
+
+/*
+  Esta sería la lista de trámites dentro de cada público. Esta separada de la cabecera por una línea superior.
+ */
+
+.lista-tramites{
+    border-top:1px solid var(--borde);
+}
+
+/*
+  Aqui definimos cada uno de los items de tramite. Cada fila de trámite es un enlace bloque. Tiene un borde 
+  inferior y cambia de fondo al pasar el mouse.
+ */
+
+.tramite-item{
+    display:block;
+    padding:18px 28px;
+    border-bottom:1px solid var(--borde);
+    color:inherit;
+    transition:background .15s;
+}
+
+.tramite-item:last-child{
+    border-bottom:none;
+}
+
+.tramite-item:hover{
+    background:#f7f9f6;
+}
+
+.tramite-item:hover .tramite-item-flecha{
+    color:var(--verde);
+}
+
+/*
+ Fila superior interna de cada trámite. Se encarga de alinear el texto del trámite a la izquierda y la flecha a la derecha. 
+ */
+
+.tramite-item-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+}
+
+/* Este es el contenedor del texto del trámite */
+
+.tramite-item-info{
+    flex:1;
+    min-width:0;
+}
+
+.tramite-item-titulo{
+    font-size:15px;
+    font-weight:700;
+    color:var(--negro);
+    margin:0 0 4px;
+}
+
+/*
+ Descripción corta del trámite.
+ */
+
+.tramite-item-desc{
+    font-size:13px;
+    color:var(--gris-texto);
+    margin:0 0 8px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+/*
+ Este sería el contenedor de etiquetas de cada trámite.
+ Por ejemplo: "Inmediato", "Sin costo", "Según oferta".
+ */
+
+.tramite-item-badges{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+/*
+ Etiqueta individual con icono SVG.
+ */
+
+.badge{
+    font-size:12px;
+    color:var(--gris);
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+.badge svg{
+    width:14px;
+    height:14px;
+    flex-shrink:0;
+}
+
+/*
+  Esta sería la flecha que indica que el trámite es un enlace en las cards de la sección de tramites dispominles.
+  Cambia a verde al pasar el mouse sobre el trámite.
+ */
+
+.tramite-item-flecha{
+    flex-shrink:0;
+    width:18px;
+    height:18px;
+    color:var(--gris);
+    margin-top:3px;
+    transition:color .15s;
+}
+
+/*
+ Este sería el Footer institucional. Esta definido como un contenedor con fondo verde, texto blanco y varios niveles de opacidad
+  para diferenciar secciones. Se encuentra al final de la página y contiene información de contacto, enlaces a redes sociales 
+  y la línea legal.
+ */
+
+.footer{
+    background:var(--verde);
+    color:var(--blanco);
+    padding:40px 70px 24px;
+}
+
+.footer-contenedor{
+    width:100%;
+    max-width:1100px;
+    margin:0 auto;
+}
+
+
+.footer-principal{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:24px;
+    margin-bottom:32px;
+}
+
+.footer-logo img{
+    height:46px;
+}
+
+/*
+ Estos serían los iconos de redes sociales. Cada enlace es un círculo con borde semitransparente.
+ */
+
+.footer-redes{
+    display:flex;
+    gap:14px;
+}
+
+.footer-redes a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:38px;
+    height:38px;
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:50%;
+    color:var(--blanco);
+    transition:.25s;
+    cursor:pointer;
+}
+
+.footer-redes a:hover{
+    background:var(--verde-hover);
+    border-color:var(--verde-hover);
+}
+
+.footer-redes svg{
+    width:17px;
+    height:17px;
+}
+
+/*
+ Esta sería la información de contacto del footer. Texto más pequeño y con opacidad reducida.
+ */
+
+.footer-info{
+    font-size:13px;
+    color:rgba(255,255,255,.7);
+    line-height:2;
+    margin-bottom:24px;
+}
+
+/*
+ Este elemento corresponde a la linea legal del footer. Separada por una línea superior muy pequeñita.
+ */
+
+.footer-legal{
+    font-size:12px;
+    color:rgba(255,255,255,.5);
+    border-top:1px solid rgba(255,255,255,.1);
+    padding-top:20px;
+}
+
+/*
+ En esta sección se empieza con el responsive para tablets y pantallas medianas. Se reducen tamaños, padding 
+ y espacios para aprovechar mejor el ancho.
+ */
+
+@media (max-width:1100px){
+
+    .contenedor{
+        flex-wrap:wrap;
+    }
+
+    .barra-gov{
+        padding:0 25px;
+    }
+
+    .gov-izquierda{
+        gap:20px;
+    }
+
+    .gov-nav{
+        gap:18px;
+    }
+
+    .gov-nav a{
+        font-size:14px;
+    }
+
+    .barra-principal{
+        height:120px;
+        padding:0 30px;
+    }
+
+    .principal-izquierda{
+        gap:20px;
+    }
+
+    .logo-udea img{
+        height:60px;
+    }
+
+    .nav-perfiles{
+        gap:18px;
+    }
+
+    .nav-perfiles a{
+        font-size:15px;
+    }
+
+    .btn-ingresar{
+        padding:12px 22px;
+        font-size:14px;
+    }
+
+    .barra-menu{
+        padding:0 30px;
+    }
+
+    .menu-academico{
+        gap:20px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .menu-academico a{
+        font-size:14px;
+    }
+
+    .video-banner{
+        padding:25px 30px;
+    }
+
+    .titulo-tramites{
+        padding:30px 30px 0;
+    }
+
+    .info-banner{
+        padding:16px 30px;
+    }
+
+    .publicos-grid{
+        padding:0 30px 30px;
+    }
+
+    .tramites-detalle{
+        padding:0 10px;
+    }
+}
+
+/*
+ En esra sección se realiza el ajuste responsive para celulares:
+ - Se ocultan barras que no caben.
+ - Aparece el botón.
+ - El menú de perfiles se convierte en panel lateral deslizable.
+ */
+
+@media (max-width:768px){
+
+    .barra-gov{
+        display:none;
+    }
+
+    .barra-menu{
+        display:none;
+    }
+
+    .login{
+        display:none;
+    }
+
+    .barra-principal{
+        height:90px;
+        padding:0 20px;
+    }
+
+    .logo-udea img{
+        height:55px;
+    }
+
+    .menu-toggle{
+        width:42px;
+        height:42px;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    .principal-izquierda{
+        gap:0;
+    }
+
+    /*
+     Aquí se encuentra el Menú lateral que aparece desde la izquierda. Por defecto está fuera de la pantalla. La clase .activo lo
+      desliza hasta left:0.
+     */
+
+    .nav-perfiles{
+        position:fixed;
+        top:0;
+        left:-280px;
+        width:280px;
+        height:100vh;
+        background:var(--blanco);
+        display:flex;
+        flex-direction:column;
+        gap:30px;
+        padding:110px 35px;
+        box-shadow:4px 0 15px rgba(0,0,0,.2);
+        transition:left .3s ease;
+        z-index:1000;
+    }
+
+    .nav-perfiles.activo{
+        left:0;
+    }
+
+    .nav-perfiles a{
+        font-size:20px;
+        padding:10px 0;
+        border-bottom:1px solid #ddd;
+    }
+
+    .encabezado-movil{
+        gap:18px;
+    }
+
+    .video-banner{
+        padding:15px 10px;
+    }
+
+    .titulo-tramites{
+        padding:24px 20px 0;
+    }
+
+    .titulo-tramites h1{
+        font-size:22px;
+    }
+
+    .info-banner{
+        padding:14px 20px;
+        margin:16px auto 0;
+    }
+
+    .info-banner p{
+        font-size:14px;
+    }
+
+    .publicos-grid{
+        padding:0 20px 24px;
+        margin:16px auto 0;
+        gap:16px;
+    }
+
+    .publico-card{
+        padding:20px;
+    }
+
+    .card-header h2{
+        font-size:18px;
+    }
+
+    .footer{
+        padding:30px 20px 20px;
+    }
+
+    .footer-principal{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .tramites-detalle{
+        padding:0 5px;
+        margin:24px auto 0;
+    }
+
+    .tramites-detalle-titulo{
+        font-size:20px;
+        margin-bottom:16px;
+    }
+
+    .seccion-header{
+        padding:20px;
+        gap:14px;
+    }
+
+    .seccion-header-img{
+        width:60px;
+        height:60px;
+    }
+
+    .seccion-header-texto h2{
+        font-size:18px;
+    }
+
+    .contador-tramites{
+        font-size:12px;
+        padding:4px 10px;
+    }
+
+    .tramite-item{
+        padding:14px 20px;
+    }
+
+    .tramite-item-titulo{
+        font-size:14px;
+    }
+
+    /*
+     En móvil la descripción del trámite puede ocupar varias líneas, ya que el espacio horizontal es reducido.
+     */
+
+    .tramite-item-desc{
+        white-space:normal;
+        overflow:visible;
+        text-overflow:unset;
+    }
+}

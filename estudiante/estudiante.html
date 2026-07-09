@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+    <!-- Está página corresponde a la sección interna de trámites y servicios para estudiantes especificamente -->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Estudiantes - Portal UdeA</title>
+        <link rel="stylesheet" href="../styles.css">
+    </head>
+    <body>
+        <!-- Los divs correspondientes al overlay y las barras están implementados exactamente como en las demás páginas, el código
+         esta explicado a mayor detalle en el archivo tramites.html -->
+        <div class="overlay" id="overlay"></div>
+
+        <div class="barra-gov">
+            <div class="contenedor">
+                <div class="gov-izquierda">
+                    <div class="gov-logo">
+                        <img src="../imagenes/white-gov-co.png" alt="Logo Gov.co">
+                    </div>
+                    <nav class="gov-nav">
+                        <a href="#">Participa</a>
+                        <a href="#">Transparencia</a>
+                        <a href="#">Atención al ciudadano</a>
+                    </nav>
+                </div>
+                <div class="gov-derecha">
+                    <button aria-label="Buscar">🔍</button>
+                    <a href="#">EN</a>
+                    <a href="#">ES</a>
+                    <span class="icono-accesibilidad">♿</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="barra-principal">
+            <div class="contenedor">
+                <div class="encabezado-movil">
+                        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                            ☰
+                        </button>
+                        
+                        <div class = "principal-izquierda">
+                            <div class="logo-udea">
+                                <img src="../imagenes/logosimbolo-horizontal.png" alt="Logo UdeA">
+                            </div>
+                        
+                            <nav class="nav-perfiles" id="menuMovil">
+                                <a href="#">Estudiante</a>
+                                <a href="#">Profesor</a>
+                                <a href="#">Empleado</a>
+                                <a href="#">Egresado</a>
+                                <a href="#">Jubilado</a>
+                                <a href="../login/login.html">Ingresar</a>
+                            </nav>
+                        </div>
+                    </div>
+            </div>
+        </div>
+
+        <div class="barra-menu">
+            <div class="contenedor">
+                <nav class="menu-academico">
+                    <a href="../Tramites/index.html">Trámites</a>
+                    <a href="#">La UdeA</a>
+                    <a href="#">Estudia en la UdeA</a>
+                    <a href="#">Docencia</a>
+                    <a href="#">Investigación</a>
+                    <a href="#">Extensión</a>
+                    <a href="#">Internacional</a>
+                    <a href="#">Cultura</a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="titulo-tramites">
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+                <a href="../Tramites/index.html">Trámites y servicios</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                <span class="actual">Estudiantes</span>
+            </nav>
+            <h1>Estudiantes</h1>
+        </div>
+
+        <!-- En este div se implementaron cada una de las cards asociadas a los diferentes trámites del perfil estudiantes -->
+        <div style="width:100%; max-width:1100px; margin:0 auto; padding:0 70px 40px;">
+
+            <!-- Esta sería la card para el tramite de Consulta e inscripción de educación continua. Todas las cards siguen el
+              mismo patrón y la misma estructura, por lo cual solo explicare a detalle esta -->
+            <h2 class="tramites-detalle-titulo">Consulta e inscripción de educación continua</h2>
+            <div class="publico-card" style="padding:32px; margin-bottom:32px;">
+
+                <div class="card-header">
+                    <!-- En este div se implementa el encabezado de la card, que incluye el icono y el título. Los iconos
+                     fueron sacados de la biblioteca web de iconos SVG  -->
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <h2>Descripción</h2>
+                </div>
+                <p class="card-description" style="white-space:normal; overflow:visible; text-overflow:unset;">
+                    La oferta de educación continua facilita el proceso permanente de formación integral de la comunidad universitaria y la sociedad en general; complementa y diversifica la formación en pregrado y posgrado y permite cualificar el perfil, mejorando así el desempeño profesional, la calidad de vida de los ciudadanos y el desarrollo de las organizaciones y los territorios.
+                </p>
+
+                <div class="tramite-item-badges" style="margin-bottom:20px;">
+                    <span class="badge">
+                        <!-- Acá aparecen más iconos que corresponden a los diferentes estados del trámite.
+                         En este caso puntual, este svg hace referencia a un reloj -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                        Inmediato
+                    </span>
+                    <span class="badge">
+                        <!-- Acá aparece un icono que corresponde a un simbolo de dinero -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        Según oferta
+                    </span>
+                </div>
+
+                <div class="card-header">
+                    <!-- Este svg hace referencia a un icono de checklist -->
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    <h2>Requisitos</h2>
+                </div>
+                <ul class="card-list" style="margin-bottom:20px;">
+                    <li>Usuario y clave de portal</li>
+                </ul>
+
+                <div class="card-header">
+                    <!-- Este svg hace referencia a un icono de información -->
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <h2>Información adicional</h2>
+                </div>
+                <p style="font-size:14px; color:var(--gris-texto); line-height:1.8; margin:0 0 10px;">
+                    Teléfono: [+57 4] 219 8192
+                </p>
+                <p style="font-size:14px; color:var(--gris-texto); line-height:1.8; margin:0 0 24px;">
+                    Correo electrónico: educacion.continua@udea.edu.co
+                </p>
+
+                <!-- Acá se implementa el botón para ir al trámite en el portal universitario real, se adjunta directamente el 
+                 enlace -->
+                <a href="https://www.udea.edu.co/wps/portal/udea/web/inicio/extension/portafolio-servicios" class="btn-verde" style="display:inline-flex;">
+                    Ir al trámite en el portal universitario
+                </a>
+
+            </div>
+
+            <!-- A partir de aquí se implementan las cards para los diferentes trámites, cada una siguiendo el mismo patrón
+             ya explicado. -->
+            <h2 class="tramites-detalle-titulo">Bloqueo de TIP</h2>
+            <div class="publico-card" style="padding:32px; margin-bottom:32px;">
+
+                <div class="card-header">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <h2>Descripción</h2>
+                </div>
+                <p class="card-description" style="white-space:normal; overflow:visible; text-overflow:unset;">
+                    La Tarjeta Integrada Personal, TIP, es el medio de identificación de los miembros de la comunidad universitaria y permite ingreso a las diferentes instalaciones universitarias y servicios como el préstamo de material bibliográfico, ayudas audiovisuales e implementos deportivos. En caso de hurto o pérdida debes realizar el bloqueo inmediato para evitar suplantaciones de identidad.
+                </p>
+
+                <div class="tramite-item-badges" style="margin-bottom:20px;">
+                    <span class="badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                        Inmediato
+                    </span>
+                    <span class="badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        Sin costo
+                    </span>
+                </div>
+
+                <div class="card-header">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    <h2>Requisitos</h2>
+                </div>
+                <ul class="card-list" style="margin-bottom:20px;">
+                    <li>Usuario y clave de portal</li>
+                </ul>
+
+                <div class="card-header">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <h2>Información adicional</h2>
+                </div>
+                <p style="font-size:14px; color:var(--gris-texto); line-height:1.8; margin:0 0 24px;">
+                    Correo electrónico: tarjetatip@udea.edu.co
+                </p>
+
+                <a href="https://www.udea.edu.co/wps/portal/udea/web/inicio/institucional/tarjeta-integrada-personal/Contenido/asMenuLateral/bloquear-tip" class="btn-verde" style="display:inline-flex;">
+                    Ir al trámite en el portal universitario
+                </a>
+
+            </div>
+
+            <h2 class="tramites-detalle-titulo">Expedición y renovación de la TIP</h2>
+            <div class="publico-card" style="padding:32px; margin-bottom:32px;">
+
+                <div class="card-header">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <h2>Descripción</h2>
+                </div>
+                <p class="card-description" style="white-space:normal; overflow:visible; text-overflow:unset;">
+                    La Tarjeta Integrada Personal, TIP, es el medio de identificación de los miembros de la comunidad universitaria y permite ingreso a las diferentes instalaciones universitarias y servicios como el préstamo de material bibliográfico, ayudas audiovisuales e implementos deportivos.
+                </p>
+
+                <div class="tramite-item-badges" style="margin-bottom:20px;">
+                    <span class="badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                        Inmediato
+                    </span>
+                    <span class="badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        Desde $21.500
+                    </span>
+                </div>
+
+                <p style="font-size:13px; color:var(--gris); line-height:1.6; margin:0 0 20px;">
+                    La expedición de la TIP por primera vez no tiene ningún costo. En caso de pérdida, hurto o deterioro, la expedición de una nueva TIP tiene un valor de $21.500 pesos (vigencia 2020) que se deben pagar en Bancolombia mediante el convenio N.º 48860 y centro de beneficio 10400000. Se debe presentar el recibo de pago en la Oficina de Expedición de la TIP. El cambio de la TIP con número de cédula (cuando se tenía tarjeta de identidad) no tiene costo.
+                </p>
+
+                <div class="card-header">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    <h2>Requisitos</h2>
+                </div>
+                <ul class="card-list" style="margin-bottom:20px;">
+                    <li>Usuario y clave de portal</li>
+                </ul>
+
+                <div class="card-header">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <h2>Información adicional</h2>
+                </div>
+                <p style="font-size:14px; color:var(--gris-texto); line-height:1.8; margin:0 0 10px;">
+                    Correo electrónico: tarjetatip@udea.edu.co
+                </p>
+                <p style="font-size:14px; color:var(--gris-texto); line-height:1.8; margin:0 0 24px;">
+                    Consulta la guía para la expedición de la TIP.
+                </p>
+
+                <a href="https://www.udea.edu.co/wps/portal/udea/web/inicio/institucional/tarjeta-integrada-personal/Contenido/asMenuLateral/expedicion-renovacion" class="btn-verde" style="display:inline-flex;">
+                    Ir al trámite en el portal universitario
+                </a>
+
+            </div>
+
+            <h2 class="tramites-detalle-titulo">Certificado de las pasantías</h2>
+            <div class="publico-card" style="padding:32px; margin-bottom:32px;">
+
+                <div class="card-header">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <h2>Descripción</h2>
+                </div>
+                <p class="card-description" style="white-space:normal; overflow:visible; text-overflow:unset;">
+                    Aquí podrás solicitar y descargar en línea tu certificado de las pasantías realizadas en la Universidad de Antioquia.
+                </p>
+
+                <div class="tramite-item-badges" style="margin-bottom:20px;">
+                    <span class="badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                        Inmediato
+                    </span>
+                    <span class="badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        Sin costo
+                    </span>
+                </div>
+
+                <div class="card-header">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    <h2>Requisitos</h2>
+                </div>
+                <ul class="card-list" style="margin-bottom:20px;">
+                    <li>Estar autenticado en el portal</li>
+                </ul>
+
+                <a href="https://www.udea.edu.co/wps/myportal/udea/web/inicio/somos-udea/estudiantes/certificados-formatos-tramites-solicitudes/pregrado/tramites-certificados-linea" class="btn-verde" style="display:inline-flex;">
+                    Ir al trámite en el portal universitario
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Se implementa la funcionalidad de autenticación importando los scripts necesarios -->
+        <script src="../login/auth.js"></script>
+        <script src="../js/menu.js"></script>
+        <script>
+            // Se verifica si el usuario está autenticado al cargar la página. Si no lo está, se redirige a la página de inicio
+            //  de sesión con un parámetro de redirección.
+            if (!isAuthenticated()) {
+                window.location.href = "../login/login.html?redirect=../Estudiante/estudiante.html";
+            }
+        </script>
+
+        <!-- Se implemento exactamente el mismo footer que en las demas páginas, se encuentra explicado más a detalle en el
+         archivo tramites.html -->
+        <footer class="footer">
+            <div class="footer-contenedor">
+                <div class="footer-principal">
+                    <div class="footer-logo">
+                        <img src="../imagenes/logo_udea_white.png" alt="Logo UdeA">
+                    </div>
+                    <div class="footer-redes">
+                        <a aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l7.5 10.5L4 20h2l6.5-7.5L18 20h4l-8-11L19.5 4h-2l-6 7L7 4z"></path></svg>
+                        </a>
+                        <a aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon><path d="M21.8 7.2s-.2-1.4-.8-2c-.8-.8-1.7-.8-2.1-.9-2.9-.2-7.3-.2-7.3-.2s-4.4 0-7.3.2c-.4.1-1.3.1-2.1.9-.6.6-.8 2-.8 2S1 8.8 1 10.4v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.9 1.6.2 6.8.2 6.8.2s4.4 0 7.3-.2c.4-.1 1.3-.1 2.1-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5c0-1.6-.2-3.2-.2-3.2z"></path></svg>
+                        </a>
+                        <a aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="5"></circle><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-info">
+                    <p>NIT 890980040-8 | Recepción correspondencia: Cll. 70 # 52 - 21 | Apartado aéreo 1226</p>
+                    <p>Dirección: Cll. 67 # 53 - 108 | Medellín - Colombia</p>
+                    <p>Notificaciones judiciales: notifica.judiciales@udea.edu.co | Radicación PQRS: atencionciudadano@udea.edu.co</p>
+                    <p>Línea gratuita 01 8000 416384 | Línea anticorrupción (+57-604) 219 5028</p>
+                </div>
+                <div class="footer-legal">
+                    <p>Vigilada Mineducación. Acreditación institucional hasta el 2033 | © Copyright 2020 Todos los Derechos Reservados</p>
+                </div>
+            </div>
+        </footer>
+
+    </body>
+</html>
